@@ -1,0 +1,85 @@
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+<body>
+<h2>Registration Form</h2>
+<form onsubmit="return validateForm()">
+Name: <br>
+<input type="text" id="name"><br><br>
+Email: <br>
+ <input type="text" id="email"><br><br>
+Password: <br>
+<input type="password" id="password"><br><br>
+Phone Number: <br>
+<input type="text" id="phone"><br><br>
+Date of Birth: <br>
+<input type="date" id="dob"><br><br>
+<button type="submit">Submit</button>
+</form>
+<p id="msg" style="color:red;"></p>
+<script>
+function validateForm() {
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let password = document.getElementById("password").value;
+let phone = document.getElementById("phone").value;
+let message = "";
+ if (name.length < 3) {
+message = "Name must contain at least 3 alphabets.";
+} else {
+for (let i = 0; i < name.length; i++) {
+let ch = name.charCodeAt(i);
+if (!(ch >= 65 && ch <= 90) && !(ch >= 97 && ch <= 122)) {
+message = "Name should contain only alphabets.";
+break;
+}
+}
+}
+if (message === "") {
+let atPos = email.indexOf("@");
+let dotPos = email.lastIndexOf(".");
+if (atPos < 1 || dotPos < atPos + 2 || dotPos + 2 >= email.length) {
+message = "Invalid email format.";
+}
+}
+if (message === "") {
+if (password.length < 8) {
+message = "Password must be at least 8 characters.";
+} else {
+let hasUpper = false, hasLower = false, hasDigit = false, hasSpecial = false;
+for (let i = 0; i < password.length; i++) {
+let ch = password.charCodeAt(i);
+if (ch >= 65 && ch <= 90) hasUpper = true;
+else if (ch >= 97 && ch <= 122) hasLower = true;
+else if (ch >= 48 && ch <= 57) hasDigit = true;
+else hasSpecial = true;
+}
+if (!hasUpper || !hasLower || !hasDigit || !hasSpecial) {
+message = "Password must contain upper, lower, number and special character.";
+}
+}
+}
+if (message === "") {
+if (phone.length != 10) {
+message = "Phone number must be exactly 10 digits.";
+} else {
+for (let i = 0; i < phone.length; i++) {
+let ch = phone.charCodeAt(i);
+if (ch < 48 || ch > 57) {
+message = "Phone number must contain only digits.";
+break;
+}
+}
+}
+}
+if (message !== "") {
+document.getElementById("msg").innerText = message;
+return false;
+}
+alert("Form submitted successfully!");
+return true;
+}
+</script>
+</body>
+</html>
